@@ -65,5 +65,6 @@ function route(){
 {const h=location.hash.slice(1),old={foh:'FOH001'};if(h==='index')location.replace('/index/');else if(old[h]||P.some(x=>x.id===h))location.replace(`/${old[h]||h}/`);else if(h)history.replaceState(null,'',location.pathname+location.search)}
 /* content protection: no right-click, image drag or copy */
 ['contextmenu','dragstart','copy','cut'].forEach(t=>document.addEventListener(t,e=>{if(!e.target.closest||!e.target.closest('input'))e.preventDefault()}));
+$('#ftog').addEventListener('click',()=>{const h=$('header'),o=h.classList.toggle('open');$('#ftog').setAttribute('aria-expanded',o);$('#ftog').classList.toggle('on',o)});
 syncF();setL(L);
 }
