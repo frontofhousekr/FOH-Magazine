@@ -28,7 +28,7 @@ header{position:sticky;top:0;z-index:20;display:flex;gap:36px;align-items:flex-s
 .side{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
 .tagline{margin:0;font:var(--fs-s)/1.4 var(--f);color:var(--mute);text-align:right;max-width:15em}
 .lang{display:flex;gap:5px;font:var(--fs-s)/1.4 var(--f);color:#5c5c5c}.lang button{color:#7a7a7a;min-height:20px}.lang button:hover{color:#fff}.lang button.on{color:#fff;text-decoration:underline;text-underline-offset:3px}
-@media(max-width:900px){header{flex-wrap:wrap;gap:12px}.filters{order:3;width:100%;margin:4px 0 0;gap:6px 28px;grid-template-columns:repeat(2,minmax(0,auto))}.tagline{display:none}.side{margin-left:auto}}
+@media(max-width:900px){header{flex-wrap:wrap;gap:12px}.filters{order:3;width:100%;margin:4px 0 0;gap:0 28px;grid-template-columns:repeat(2,minmax(0,auto))}.tagline{display:none}.side{margin-left:auto}.filters div:nth-child(3){grid-column:2;grid-row:2}.filters div:nth-child(3) b{display:none}.filters div:nth-child(4){grid-column:1;grid-row:2;margin-top:10px}}
 
 #home{padding:36px 0 0}
 .status{font:var(--fs-s)/1 var(--f);color:var(--mute);padding:0 6px 14px}
