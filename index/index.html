@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Index — FOH Magazine</title>
+<meta property="og:title" content="Index — FOH Magazine">
+<meta property="og:description" content="All FOH articles">
+<meta name="description" content="All FOH articles">
+<meta name="robots" content="noai, noimageai">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+
+<header>
+  <a class="brand" href="/">FOH</a>
+  <nav class="boxes" aria-label="Main"><a class="box" href="/" data-v="home">Latest</a><a class="box" href="/index/" data-v="index">Index</a></nav>
+  <div class="filters" id="filters" aria-label="Filter">
+    <div><b>CATEGORY</b><button data-c="essay">Essay</button><button data-c="interview">Interview</button><button data-c="field-note">Field Note</button></div>
+    <div><b>TAGS</b><button data-t="music">Music</button><button data-t="art">Art</button><button data-t="event">Event</button></div>
+    <div><b>&nbsp;</b><button data-t="stage">Stage</button><button data-t="tech">Tech</button><button data-t="culture">Culture</button></div>
+    <div><b>YEAR</b><button data-y="2026">2026</button></div>
+  </div>
+  <div class="side"><p class="tagline">Field notes from the<br>Front of House</p><div class="lang" id="lang"><button data-l="ko">한국어</button><span>/</span><button data-l="en">EN</button></div></div>
+</header>
+
+<main id="home"><p class="status" id="status"></p><section class="wall" id="wall" aria-live="polite"></section></main>
+
+<section id="index" aria-label="Index">
+  <label class="search"><input id="q" type="search" placeholder="Search by title, category, tag or year…" aria-label="Search"></label>
+  <table class="stack"><thead><tr><th>TITLE</th><th>CATEGORY</th><th>TAGS</th><th>DATE</th></tr></thead><tbody id="rows"></tbody></table>
+  <p class="mute" id="none" hidden>No entries.</p>
+</section>
+
+<article id="art"></article>
+
+<footer>
+  <div class="ft">
+    <div class="logo">FOH</div>
+    <span class="mute">© 2026 FOH · 포. All rights reserved.</span>
+    <span class="tl">Field notes from the Front of House</span>
+  </div>
+</footer>
+
+<script src="/assets/js/posts.js"></script>
+<script src="/assets/js/main.js"></script>
+</body>
+</html>
