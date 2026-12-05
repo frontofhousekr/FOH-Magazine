@@ -45,7 +45,7 @@ function galInit(){$$('.gal .tr').forEach(t=>{let x0=0,s0=0,on=false,moved=false
   t.addEventListener('click',e=>{if(moved){e.preventDefault();e.stopPropagation()}},true)})}
 function article(p){
   $('#art').innerHTML=`<a class="x" href="/" aria-label="Close">x</a><div class="top"><h1>${esc(p.title)}</h1>${pills(p)}<div class="cred">${p.date.replace(/\./g,'. ').trim()}<br>Text: <u>FOH</u> · Photos: FOH</div></div><figure class="hero">${im(p.img,T(p,'alt'),false)}${p.where?`<figcaption>${esc(p.where)}</figcaption>`:''}</figure><p class="lead">${esc(T(p,'dek'))}</p>${T(p,'body').map(sec).join('')}`;
-  show('art');galInit();document.title=`${p.title} — FOH Magazine`;
+  show('art');galInit();placeX();document.title=`${p.title} — FOH Magazine`;
 }
 document.addEventListener('click',e=>{const b=e.target.closest('.pl');if(!b)return;e.preventDefault();if(b.dataset.c)setF('c',b.dataset.c,false);else setF('t',b.dataset.t,false)});
 $('#filters').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.c?'c':b.dataset.t?'t':'y';setF(k,b.dataset[k],true)});
@@ -65,5 +65,8 @@ function route(){
 {const h=location.hash.slice(1),old={foh:'FOH001'};if(h==='index')location.replace('/index/');else if(old[h]||P.some(x=>x.id===h))location.replace(`/${old[h]||h}/`);else if(h)history.replaceState(null,'',location.pathname+location.search)}
 /* content protection: no right-click, image drag or copy */
 ['contextmenu','dragstart','copy','cut'].forEach(t=>document.addEventListener(t,e=>{if(!e.target.closest||!e.target.closest('input'))e.preventDefault()}));
+/* keep the close button just below the header so it never covers 한국어/EN */
+function placeX(){const x=$('.x');if(x)x.style.top=$('header').getBoundingClientRect().bottom+6+'px'}
+addEventListener('resize',placeX);
 syncF();setL(L);
 }
