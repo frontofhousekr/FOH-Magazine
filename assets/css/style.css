@@ -28,8 +28,7 @@ header{position:sticky;top:0;z-index:20;display:flex;gap:36px;align-items:flex-s
 .side{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
 .tagline{margin:0;font:var(--fs-s)/1.4 var(--f);color:var(--mute);text-align:right;max-width:15em}
 .lang{display:flex;gap:5px;font:var(--fs-s)/1.4 var(--f);color:#5c5c5c}.lang button{color:#7a7a7a;min-height:20px}.lang button:hover{color:#fff}.lang button.on{color:#fff;text-decoration:underline;text-underline-offset:3px}
-.ftog{display:none}
-@media(max-width:900px){header{flex-wrap:wrap;gap:10px 12px;padding-bottom:10px;background:#000}.ftog{display:block}.filters{display:none;order:3;width:100%;margin:4px 0 6px;gap:0 22px;grid-template-columns:repeat(4,minmax(0,auto));justify-content:start}header.open .filters{display:grid}.tagline{display:none}.side{margin-left:auto;align-self:center}#home{padding-top:20px}.top{padding-top:80px}.x{top:62px}}
+@media(max-width:900px){header{flex-wrap:wrap;gap:12px}.filters{order:3;width:100%;margin:4px 0 0;gap:6px 28px;grid-template-columns:repeat(2,minmax(0,auto))}.tagline{display:none}.side{margin-left:auto}}
 
 #home{padding:36px 0 0}
 .status{font:var(--fs-s)/1 var(--f);color:var(--mute);padding:0 6px 14px}
@@ -87,8 +86,8 @@ td{padding:7px 8px 7px 0;border-bottom:1px solid #444}tbody tr{cursor:pointer}tb
 .gl{border-top:1px solid var(--line);margin-top:8px}
 .gl div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;padding:9px 0;border-bottom:1px solid var(--line)}
 .gl b{font:500 var(--fs-b)/1.5 var(--f)}.gl span{font:400 var(--fs-b)/1.5 var(--s);color:#cfcfcf}
-@media(max-width:700px){.gal figure{flex-basis:78%}}
-@media(max-width:600px){.gl div{grid-template-columns:minmax(0,1fr);gap:2px}}
+@media(max-width:700px){.gal figure{flex-basis:78%}.top{padding-top:110px}}
+@media(max-width:600px){.gl div{grid-template-columns:minmax(0,1fr);gap:2px}.x{top:96px}}
 
 footer{margin:0 6px}
 .ft{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px 22px;padding:40px 0 28px;font:var(--fs-s)/1.4 var(--f)}
