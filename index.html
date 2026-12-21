@@ -48,10 +48,13 @@ html,body{margin:0;height:100%;background:#050608;color:#ecebe6;font:15px/1.4 In
 #panel .dot{display:inline-block;width:8px;height:8px;margin-left:8px;vertical-align:1px}
 button:focus-visible,input:focus-visible{outline:2px solid #fff;outline-offset:2px}
 #load{position:fixed;inset:0;display:grid;place-items:center;color:#9a9993;font-size:15px;text-align:center;padding:20px}
+#load{pointer-events:none;transition:opacity .4s}
+#load .lb{width:min(240px,60vw);height:2px;background:rgba(255,255,255,.14);overflow:hidden}
+#load .lb i{display:block;height:100%;width:0;background:#ecebe6;transition:width .35s ease-out}
 @media(max-width:720px){#hint{display:none}#bar button{padding:0 10px;font-size:13px}#panel{left:12px;right:12px;width:auto}}
 </style>
 <div id="stage"></div>
-<div id="load">Building the room…</div>
+<div id="load"><div class="lb" role="progressbar" aria-label="Loading" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="lbi"></i></div></div>
 <div id="hint" class="pill">Drag to look around · Double-click the floor to walk there · Scroll or W A S D to move · Q E to turn</div>
 <div id="bar">
   <button type="button" class="pill" data-v="entrance" aria-pressed="true">Entrance</button>
@@ -74,14 +77,15 @@ button:focus-visible,input:focus-visible{outline:2px solid #fff;outline-offset:2
   <label class="sw"><span>Wide angle</span><input type="checkbox" role="switch" id="cWide" checked><i></i></label>
 </div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/lights/RectAreaLightUniformsLib.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/Pass.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/CopyShader.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/LuminosityHighPassShader.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/UnrealBloomPass.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/FXAAShader.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/objects/Reflector.js"></script>
+<script>var __n=0;function __lp(){__n++;var p=Math.round(__n/8*90),b=document.getElementById('lbi');if(!b)return;b.style.width=p+'%';b.parentNode.setAttribute('aria-valuenow',p)}</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" onload="__lp()"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/lights/RectAreaLightUniformsLib.js" onload="__lp()"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/Pass.js" onload="__lp()"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/CopyShader.js" onload="__lp()"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/LuminosityHighPassShader.js" onload="__lp()"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/UnrealBloomPass.js" onload="__lp()"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/FXAAShader.js" onload="__lp()"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/objects/Reflector.js" onload="__lp()"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -1237,7 +1241,7 @@ function step(dt){clock+=dt;
  if(PP){PP.simStep(Math.min(dt,1/30));PP.updatePuffs(dt);if(dirty){ren.setRenderTarget(PP.sceneRT);ren.render(scene,cam);dirty=false;PP.markScene()}PP.renderPost(dt)}
  else if(dirty){ren.setRenderTarget(null);ren.render(scene,cam);dirty=false}}
 step(1/60);
-$('load').remove();window.__ready=true;
+{const l=$('load');$('lbi').style.width='100%';setTimeout(()=>{l.style.opacity=0;setTimeout(()=>l.remove(),400)},300)}window.__ready=true;
 function loop(t){requestAnimationFrame(loop);if(document.hidden){last=t;return}
  const dt=Math.min(0.05,Math.max(0.001,(t-last)/1000));last=t;perf(dt);
  if(keys.size)keyStep(dt);if(anim)stepAnim(t);

@@ -1,9 +1,5 @@
-# Magazine is hidden for now: only the gallery (index.html) is served.
-# To bring the magazine back, delete the exclude list below and restore magazine.html as index.html.
+# Only the gallery (index.html) is served for now.
+# backup/ holds the original FOH Magazine site untouched; it is not published.
 exclude:
-  - magazine.html
-  - index
-  - FOH001
-  - assets
-  - build.js
+  - backup
   - README.md

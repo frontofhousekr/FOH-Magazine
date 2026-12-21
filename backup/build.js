@@ -1,9 +1,9 @@
-// Creates one folder per page from magazine.html: /index/ and /FOH001/, /FOH002/ ...
+// Creates one folder per page from index.html: /index/ and /FOH001/, /FOH002/ ...
 // Run after editing assets/js/posts.js:  node build.js
 const fs = require('fs'), vm = require('vm');
 const ctx = {}; vm.createContext(ctx);
 vm.runInContext(fs.readFileSync('assets/js/posts.js', 'utf8') + ';this.P=P', ctx);
-const tpl = fs.readFileSync('magazine.html', 'utf8');
+const tpl = fs.readFileSync('index.html', 'utf8');
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const page = (dir, title, desc, img) => {
   let h = tpl.replace(/<title>.*?<\/title>/, `<title>${esc(title)}</title>`)
