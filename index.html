@@ -51,9 +51,16 @@ button:focus-visible,input:focus-visible{outline:2px solid #fff;outline-offset:2
 #load{pointer-events:none;transition:opacity .4s}
 #load .lb{width:min(240px,60vw);height:2px;background:rgba(255,255,255,.14);overflow:hidden}
 #load .lb i{display:block;height:100%;width:0;background:#ecebe6;transition:width .35s ease-out}
+#busy{position:fixed;inset:0;display:grid;place-items:center;pointer-events:none;opacity:0;transition:opacity .2s}
+#busy.on{opacity:1}
+#busy .lb{position:relative;width:min(240px,60vw);height:2px;background:rgba(255,255,255,.14);overflow:hidden}
+#busy .lb i{position:absolute;top:0;bottom:0;left:0;width:35%;background:#ecebe6;transform:translateX(-100%);animation:busy 1s linear infinite;will-change:transform}
+@keyframes busy{to{transform:translateX(290%)}}
+@media (prefers-reduced-motion:reduce){#busy .lb i{width:100%;transform:none}}
 @media(max-width:720px){#hint{display:none}#bar button{padding:0 10px;font-size:13px}#panel{left:12px;right:12px;width:auto}}
 </style>
 <div id="stage"></div>
+<div id="busy" role="progressbar" aria-label="Loading" aria-hidden="true"><div class="lb"><i></i></div></div>
 <div id="load"><div class="lb" role="progressbar" aria-label="Loading" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="lbi"></i></div></div>
 <div id="hint" class="pill">Drag to look around · Double-click the floor to walk there · Scroll or W A S D to move · Q E to turn</div>
 <div id="bar">
@@ -1185,7 +1192,11 @@ const unpress=()=>document.querySelectorAll('[data-v]').forEach(b=>b.setAttribut
 function walk(f,s){const c=clampXZ(st.pos.x+Math.sin(st.yaw)*f-Math.cos(st.yaw)*s,st.pos.z+Math.cos(st.yaw)*f+Math.sin(st.yaw)*s);st.pos.x=c[0];st.pos.z=c[1];anim=null;unpress();look()}
 const VIEWS={entrance:{p:[13.9,1.85],t:[3.9,1.6,2.0]},bag:{p:[10.25,0.7],t:[14.3,1.3,2.62]},dj:{p:[5.0,1.25],t:[0.9,1.3,1.95]},fog:{p:[7.3,0.9],t:[3.4,0.5,3.3]},window:{p:[5.69,2.75],t:[5.695,2.05,-1.0]},street:{out:true,p:[7.67,-11.2],t:[7.67,3.0,0]}};
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-function go(name,instant){const v=VIEWS[name],ey=(v.out?SW:0)+EYE,p=new THREE.Vector3(v.p[0],ey,v.p[1]),d=new THREE.Vector3(...v.t).sub(p),yaw=Math.atan2(d.x,d.z),pitch=Math.atan2(d.y,Math.hypot(d.x,d.z)),sw=!!v.out!==(st.mode==='out');
+// show the bar, let it paint, then do the change and render once so the shader rebuild happens under the bar
+let busyN=0;function busy(fn){const b=$('busy');busyN++;b.classList.add('on');b.setAttribute('aria-hidden','false');
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{try{fn();step(1/60)}finally{setTimeout(()=>{if(--busyN===0){b.classList.remove('on');b.setAttribute('aria-hidden','true')}},150)}}))}
+function go(name,instant){const v=VIEWS[name];if(!instant&&!!v.out!==(st.mode==='out')){busy(()=>goNow(name));return}goNow(name,instant)}
+function goNow(name,instant){const v=VIEWS[name],ey=(v.out?SW:0)+EYE,p=new THREE.Vector3(v.p[0],ey,v.p[1]),d=new THREE.Vector3(...v.t).sub(p),yaw=Math.atan2(d.x,d.z),pitch=Math.atan2(d.y,Math.hypot(d.x,d.z)),sw=!!v.out!==(st.mode==='out');
  setMode(v.out?'out':'in');document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===name)));
  if(instant||sw||reduce){st.pos.copy(p);st.yaw=yaw;st.pitch=pitch;anim=null;look();return}
  let dy=yaw-st.yaw;dy=((dy+Math.PI)%(2*Math.PI)+2*Math.PI)%(2*Math.PI)-Math.PI;
@@ -1220,8 +1231,9 @@ $('rFloor').addEventListener('input',e=>{floorLevel=e.target.value/100;$('oFloor
 $('rSmoke').addEventListener('input',e=>{const prev=smokeLevel;smokeLevel=e.target.value/100;$('oSmoke').textContent=e.target.value;if(smokeLevel>prev+0.05&&!MACH.data.on){MACH.data.next=0}});
 // KL Panel dimmer: the light is static, so the shadow and reflection updates wait until the slider settles
 let klTimer=0;$('rKL').addEventListener('input',e=>{LS.kl=e.target.value/100;$('oKL').textContent=e.target.value;KLR.light.intensity=KL_I*LS.kl;klFaceM.emissiveIntensity=1.3*LS.kl;lightLists();if(PP)PP.lightUniforms();dirty=true;clearTimeout(klTimer);klTimer=setTimeout(setLights,250)});
-$('cBars').addEventListener('change',e=>{LS.bars=e.target.checked;setLights()});
-$('cTube').addEventListener('change',e=>{LS.tubes=e.target.checked;setLights()});
+const lightsBusy=()=>busy(()=>{setLights();clearTimeout(envTimer);captureEnv()});
+$('cBars').addEventListener('change',e=>{LS.bars=e.target.checked;lightsBusy()});
+$('cTube').addEventListener('change',e=>{LS.tubes=e.target.checked;lightsBusy()});
 $('cLaser').addEventListener('change',e=>{LS.laser=e.target.checked;laserDotM.emissiveIntensity=LS.laser?6:0;LZR.glow.visible=LS.laser;lightLists();if(PP)PP.lightUniforms();dirty=true});
 $('cWide').addEventListener('change',e=>{wide=e.target.checked;resize()});
 
