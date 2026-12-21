@@ -1230,7 +1230,7 @@ if(!PP){$('rFloor').closest('label').hidden=true;$('rSmoke').closest('label').hi
 $('rFloor').addEventListener('input',e=>{floorLevel=e.target.value/100;$('oFloor').textContent=e.target.value});
 $('rSmoke').addEventListener('input',e=>{const prev=smokeLevel;smokeLevel=e.target.value/100;$('oSmoke').textContent=e.target.value;if(smokeLevel>prev+0.05&&!MACH.data.on){MACH.data.next=0}});
 // KL Panel dimmer: the light is static, so the shadow and reflection updates wait until the slider settles
-let klTimer=0;$('rKL').addEventListener('input',e=>{LS.kl=e.target.value/100;$('oKL').textContent=e.target.value;KLR.light.intensity=KL_I*LS.kl;klFaceM.emissiveIntensity=1.3*LS.kl;lightLists();if(PP)PP.lightUniforms();dirty=true;clearTimeout(klTimer);klTimer=setTimeout(setLights,250)});
+let klTimer=0;$('rKL').addEventListener('input',e=>{LS.kl=e.target.value/100;$('oKL').textContent=e.target.value;KLR.light.intensity=KL_I*LS.kl;klFaceM.emissiveIntensity=1.3*LS.kl;lightLists();if(PP)PP.lightUniforms();dirty=true;clearTimeout(klTimer);klTimer=setTimeout(()=>{(LS.kl>0.005)!==KLR.light.visible?lightsBusy():setLights()},250)});
 const lightsBusy=()=>busy(()=>{setLights();clearTimeout(envTimer);captureEnv()});
 $('cBars').addEventListener('change',e=>{LS.bars=e.target.checked;lightsBusy()});
 $('cTube').addEventListener('change',e=>{LS.tubes=e.target.checked;lightsBusy()});
